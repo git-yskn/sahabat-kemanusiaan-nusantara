@@ -64,23 +64,46 @@
             background: #0284c7;
         }
         @keyframes ticker {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
         }
         .ticker-wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-width: 0;
             overflow: hidden;
             white-space: nowrap;
         }
         .ticker-content {
-            display: inline-flex;
-            width: max-content;
+            display: flex;
+            align-items: center;
             flex: 0 0 auto;
-            animation: ticker 42s linear infinite;
+            width: max-content;
+            max-width: none;
+            animation: ticker 36s linear infinite;
+            animation-play-state: running;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
         }
-        .ticker-content > span { flex: 0 0 auto; }
-        .ticker-wrap:hover .ticker-content { animation-play-state: paused; }
+        .ticker-group {
+            display: inline-flex;
+            align-items: center;
+            flex: 0 0 auto;
+            gap: 3rem;
+            padding-right: 3rem;
+        }
+        .ticker-group > span { display: inline-block; flex: 0 0 auto; }
+        .ticker-wrap:hover .ticker-content,
+        .ticker-wrap:focus-within .ticker-content { animation-play-state: paused; }
+        @media (max-width: 767px) {
+            .ticker-content { animation-duration: 48s; }
+            .ticker-group { gap: 2rem; padding-right: 2rem; }
+        }
+        /* Tetap bergerak pada perangkat yang mengaktifkan Reduce Motion,
+           tetapi diperlambat agar gerakannya lebih nyaman. */
         @media (prefers-reduced-motion: reduce) {
-            .ticker-content { animation: none; }
+            .ticker-content { animation-duration: 90s; animation-play-state: running; }
         }
         nav a img { object-fit: contain !important; object-position: center !important; }
 
@@ -133,19 +156,15 @@
 
     <!-- Top Banner: Agenda Kegiatan -->
     <div class="bg-slate-900 text-white text-xs md:text-sm py-2.5 overflow-hidden border-b border-primary-500/30 relative z-50" aria-label="Agenda kegiatan YSKN">
-        <div class="ticker-wrap w-full flex items-center">
-            <span class="bg-primary-500 text-white px-3 py-1 text-xs font-bold uppercase rounded ml-4 mr-2 z-10 shrink-0 shadow-sm shadow-primary-500/20">Agenda</span>
-            <div class="ticker-content flex space-x-12 items-center" aria-label="Jadwal kegiatan">
-                <span><strong class="text-primary-300">08.00 WIB</strong> — Persiapan dan koordinasi relawan kegiatan sosial</span>
-                <span><strong class="text-primary-300">09.00 WIB</strong> — Pelayanan kesehatan dan pemeriksaan gratis</span>
-                <span><strong class="text-primary-300">10.30 WIB</strong> — Penyaluran bantuan pangan untuk keluarga prasejahtera</span>
-                <span><strong class="text-primary-300">13.00 WIB</strong> — Pendampingan pendidikan dan program beasiswa</span>
-                <span><strong class="text-primary-300">15.00 WIB</strong> — Evaluasi kegiatan dan koordinasi tindak lanjut</span>
-                <span><strong class="text-primary-300">08.00 WIB</strong> — Persiapan dan koordinasi relawan kegiatan sosial</span>
-                <span><strong class="text-primary-300">09.00 WIB</strong> — Pelayanan kesehatan dan pemeriksaan gratis</span>
-                <span><strong class="text-primary-300">10.30 WIB</strong> — Penyaluran bantuan pangan untuk keluarga prasejahtera</span>
-                <span><strong class="text-primary-300">13.00 WIB</strong> — Pendampingan pendidikan dan program beasiswa</span>
-                <span><strong class="text-primary-300">15.00 WIB</strong> — Evaluasi kegiatan dan koordinasi tindak lanjut</span>
+        <div class="ticker-wrap w-full">
+            <span class="bg-primary-500 text-white px-3 py-1 text-xs font-bold uppercase rounded ml-4 mr-3 z-10 shrink-0 shadow-sm shadow-primary-500/20">Agenda</span>
+            <div class="ticker-content" role="marquee" aria-label="Agenda kegiatan YSKN: 29/11/2026 Sunatan Masal di Cikarang">
+                <div class="ticker-group" aria-hidden="false">
+                    <span><strong class="text-primary-300">29/11/2026</strong> — Sunatan Masal di Cikarang</span>
+                </div>
+                <div class="ticker-group" aria-hidden="true">
+                    <span><strong class="text-primary-300">29/11/2026</strong> — Sunatan Masal di Cikarang</span>
+                </div>
             </div>
         </div>
     </div>
