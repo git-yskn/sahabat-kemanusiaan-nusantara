@@ -35,9 +35,7 @@
     </script>
 <!-- Favicon -->
 <link href="https://i.pinimg.com/736x/ff/cd/b2/ffcdb235418cb8014b21ee5a77c6e045.jpg" rel="icon" type="image/jpeg"/>
-<!-- Google Fonts & Bootstrap Icons CDN -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Google Fonts & FontAwesome -->
+<!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
         body {
@@ -142,11 +140,12 @@
         .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
         .flip-card:hover .flip-inner, .flip-card.active .flip-inner { transform: rotateY(180deg); }
         .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 1.5rem; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 25px; border: 1px solid #e2e8f0; background: white; box-shadow: 0 15px 35px rgba(15,23,42,.08); }
-        .flip-front i { font-size: 3rem; color: #0284c7; margin-bottom: 15px; }
-        .flip-back { transform: rotateY(180deg); background: #f0f9ff; }
-        .flip-back img { width: 90px; height: 90px; object-fit: contain; margin-bottom: 15px; }
+        .flip-front svg { width: 3rem; height: 3rem; color: #0284c7; margin-bottom: 15px; }
+        .flip-back { transform: rotateY(180deg); background: #f0f9ff; text-align: center; }
+        .flip-back img { width: 90px; height: 90px; object-fit: cover; border-radius: 0.75rem; margin-bottom: 15px; }
     </style>
-<script src="https://unpkg.com/lucide@latest"></script></head>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 <!-- Top Banner: Agenda Kegiatan -->
 <div aria-label="Agenda kegiatan YSKN" class="bg-slate-900 text-white text-xs md:text-sm py-2.5 overflow-hidden border-b border-primary-500/30 relative z-50">
@@ -186,7 +185,7 @@
 <!-- Desktop Nav Links -->
 <div class="hidden lg:flex items-center space-x-8">
 <a class="text-slate-600 hover:text-primary-500 font-medium text-sm transition-colors" href="#tentang">Tentang</a>
-<a class="text-slate-600 hover:text-primary-500 font-medium text-sm transition-colors" href="#ambulan">Ambulan Gratis</a>
+<a class="text-slate-600 hover:text-primary-500 font-medium text-sm transition-colors" href="#pendidikan">Pendidikan &amp; Literasi</a>
 <a class="text-slate-600 hover:text-primary-500 font-medium text-sm transition-colors" href="#program">Program</a>
 <a class="text-slate-600 hover:text-primary-500 font-medium text-sm transition-colors" href="#dampak">Dampak</a>
 <a class="text-slate-600 hover:text-primary-500 font-medium text-sm transition-colors" href="#kegiatan">Kabar Terbaru</a>
@@ -200,22 +199,17 @@
 </button>
 </div>
 </div>
-<!-- Mobile Drawer Navigation (Fixed: added max-h, overflow-y-auto, and optimized spacing) -->
+<!-- Mobile Drawer Navigation -->
 <div class="hidden lg:hidden border-t border-slate-100 bg-white/95 backdrop-blur-md max-h-[calc(100vh-5rem)] overflow-y-auto transition-all duration-300" id="mobile-menu">
 <div class="px-4 py-4 space-y-2 shadow-inner">
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#tentang">Tentang Kami</a>
-<a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#ambulan">Ambulan Gratis</a>
+<a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#pendidikan">Pendidikan &amp; Literasi</a>
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#program">Program</a>
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#dampak">Dampak Nyata</a>
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#kegiatan">Kabar Terbaru</a>
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="#galeri">Galeri</a>
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="https://yskn-berdaya.vercel.app/">Aplikasi Berdaya</a>
 <a class="block px-4 py-2 rounded-xl text-slate-600 hover:bg-primary-50 hover:text-primary-500 font-semibold transition-all text-sm" href="https://yskn-relawan-reg.vercel.app/">Relawan YSKN</a>
-<div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
-<a class="w-full text-center border border-red-500 text-red-500 hover:bg-red-50 font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-sm" href="tel:+6285779195107">
-<i aria-hidden="true" class="" data-lucide="phone"></i> Ambulan Darurat 24 Jam
-                    </a>
-</div>
 </div>
 </div>
 </nav>
@@ -261,7 +255,7 @@
 <div class="relative aspect-video rounded-2xl overflow-hidden shadow-inner group bg-slate-100">
 <img alt="Sahabat Kemanusiaan Nusantara" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://i.pinimg.com/736x/08/69/40/08694028e7c1412f0e3f5680dc9b2156.jpg"/>
 <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center">
-<button class="w-16 h-16 rounded-full bg-primary-500 hover:bg-primary-600 text-white flex items-center justify-center shadow-lg shadow-primary-500/50 transition-all hover:scale-110 active:scale-95 focus:outline-none" onclick="openVideo()">
+<button aria-label="Putar Video Profil" class="w-16 h-16 rounded-full bg-primary-500 hover:bg-primary-600 text-white flex items-center justify-center shadow-lg shadow-primary-500/50 transition-all hover:scale-110 active:scale-95 focus:outline-none" onclick="openVideo()">
 <i aria-hidden="true" class="text-xl ml-1" data-lucide="play"></i>
 </button>
 </div>
@@ -282,48 +276,48 @@
 <span class="block mt-6 text-primary-100 font-bold uppercase tracking-wider text-xs md:text-sm">— HR. Muslim</span>
 </div>
 </section>
-<!-- Emergency Call 24 Jam Section -->
-<section class="py-20 bg-white" id="ambulan">
+<!-- Pendidikan & Literasi Highlight Section -->
+<section class="py-20 bg-white" id="pendidikan">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="bg-gradient-to-tr from-rose-50 to-slate-50 border border-rose-100 rounded-3xl p-8 md:p-12 shadow-xl shadow-rose-100/40 relative overflow-hidden">
-<div class="absolute -right-16 -top-16 w-48 h-48 bg-rose-500/5 rounded-full blur-2xl"></div>
+<div class="bg-gradient-to-tr from-sky-50 to-slate-50 border border-sky-100 rounded-3xl p-8 md:p-12 shadow-xl shadow-sky-100/40 relative overflow-hidden">
+<div class="absolute -right-16 -top-16 w-48 h-48 bg-sky-500/5 rounded-full blur-2xl"></div>
 <div class="grid lg:grid-cols-12 gap-8 items-center">
 <div class="lg:col-span-7 space-y-6">
-<div class="inline-flex items-center gap-2 bg-rose-500 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-md shadow-rose-500/20">
-                            🚨 Emergency Call 24 Jam
+<div class="inline-flex items-center gap-2 bg-sky-500 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-md shadow-sky-500/20">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="book-open"></i> Pilar Utama Kemajuan Bangsa
                         </div>
 <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-                            Layanan Ambulan GRATIS <br class="hidden sm:inline"/>Siap Melayani 24 Jam
+                            Pendidikan &amp; Literasi <br class="hidden sm:inline"/>Mencerahkan Masa Depan Generasi
                         </h2>
 <p class="text-slate-600 leading-relaxed font-light">
-                            Kami menyediakan armada ambulan gratis yang siap siaga melayani kondisi darurat, pengantaran pasien, rujukan medis, serta mendukung berbagai kegiatan sosial kemanusiaan di masyarakat.
+                            Kami berkomitmen membuka akses pendidikan yang merata dan menumbuhkan budaya literasi bagi anak-anak yatim, dhuafa, serta masyarakat di pelosok Nusantara melalui beasiswa berkelanjutan, rumah baca, dan pendampingan belajar.
                         </p>
 <div class="grid sm:grid-cols-3 gap-4 pt-2">
 <div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center shrink-0"><i aria-hidden="true" class="text-sm" data-lucide="zap"></i></span>
-<span class="text-xs md:text-sm font-semibold text-slate-700">Respons Cepat 24 Jam</span>
+<span class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center shrink-0"><i aria-hidden="true" class="text-sm" data-lucide="graduation-cap"></i></span>
+<span class="text-xs md:text-sm font-semibold text-slate-700">Beasiswa Berjenjang</span>
 </div>
 <div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center shrink-0"><i aria-hidden="true" class="text-sm" data-lucide="handshake"></i></span>
-<span class="text-xs md:text-sm font-semibold text-slate-700">Pendampingan Profesional</span>
+<span class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center shrink-0"><i aria-hidden="true" class="text-sm" data-lucide="library"></i></span>
+<span class="text-xs md:text-sm font-semibold text-slate-700">Taman Baca &amp; Buku</span>
 </div>
 <div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center shrink-0"><i aria-hidden="true" class="text-sm" data-lucide="heart"></i></span>
-<span class="text-xs md:text-sm font-semibold text-slate-700">Cepat, Amanah &amp; Siap</span>
+<span class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center shrink-0"><i aria-hidden="true" class="text-sm" data-lucide="sparkles"></i></span>
+<span class="text-xs md:text-sm font-semibold text-slate-700">Kelas Pendampingan</span>
 </div>
 </div>
 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-<a class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-rose-500/35 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-3 text-base" href="tel:+6281291191183">
-<i aria-hidden="true" class="animate-bounce" data-lucide="phone-call"></i> Hubungi Ambulan
+<a class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-sky-500/35 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-3 text-base" href="#donasi">
+<i aria-hidden="true" data-lucide="heart-handshake"></i> Dukung Pendidikan
                             </a>
-<a class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold px-8 py-4 rounded-2xl transition-all flex items-center justify-center gap-2" href="https://wa.me/6281291191183" rel="noopener noreferrer" target="_blank">
-                                Hubungi Kami <i aria-hidden="true" class="text-xs" data-lucide="external-link"></i>
+<a class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold px-8 py-4 rounded-2xl transition-all flex items-center justify-center gap-2" href="#program">
+                                Jelajahi Program <i aria-hidden="true" class="text-xs" data-lucide="arrow-right"></i>
 </a>
 </div>
 </div>
 <div class="lg:col-span-5">
 <div class="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-100">
-<img alt="Ambulan Siap Melayani" class="w-full h-auto object-cover" src="https://i.pinimg.com/736x/59/a0/67/59a0673eeb1f1ad7d9658a4780e664e5.jpg"/>
+<img alt="Pendidikan &amp; Literasi" class="w-full h-auto object-cover" src="https://i.pinimg.com/736x/78/e6/c1/78e6c12f067e9ddea4900456660a82c4.jpg"/>
 </div>
 </div>
 </div>
@@ -343,7 +337,7 @@
 <div class="bg-white rounded-2xl border border-slate-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
 <div class="relative h-48 overflow-hidden bg-slate-100 shrink-0">
 <img alt="Pangan &amp; Gizi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://i.pinimg.com/736x/c9/71/4d/c9714d5c7628abe785e013afdf07f0e4.jpg"/>
-<span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full"><i aria-hidden="true" class="mr-1" data-lucide="leaf"></i> Pangan &amp; Gizi</span>
+<span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-flex items-center"><i aria-hidden="true" class="mr-1 w-3.5 h-3.5" data-lucide="leaf"></i> Pangan &amp; Gizi</span>
 </div>
 <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
 <div class="space-y-2">
@@ -356,7 +350,7 @@
 <div class="bg-white rounded-2xl border border-slate-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
 <div class="relative h-48 overflow-hidden bg-slate-100 shrink-0">
 <img alt="Kemanusiaan Darurat" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://i.pinimg.com/736x/52/13/f8/5213f8a907800ddb0d5166b3ad575b0f.jpg"/>
-<span class="absolute top-4 left-4 bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full"><i aria-hidden="true" class="mr-1" data-lucide="triangle-alert"></i> Emergency</span>
+<span class="absolute top-4 left-4 bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-flex items-center"><i aria-hidden="true" class="mr-1 w-3.5 h-3.5" data-lucide="triangle-alert"></i> Emergency</span>
 </div>
 <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
 <div class="space-y-2">
@@ -369,7 +363,7 @@
 <div class="bg-white rounded-2xl border border-slate-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
 <div class="relative h-48 overflow-hidden bg-slate-100 shrink-0">
 <img alt="Pendidikan &amp; Literasi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://i.pinimg.com/736x/78/e6/c1/78e6c12f067e9ddea4900456660a82c4.jpg"/>
-<span class="absolute top-4 left-4 bg-sky-500 text-white text-xs font-bold px-3 py-1 rounded-full"><i aria-hidden="true" class="mr-1" data-lucide="graduation-cap"></i> Pendidikan</span>
+<span class="absolute top-4 left-4 bg-sky-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-flex items-center"><i aria-hidden="true" class="mr-1 w-3.5 h-3.5" data-lucide="graduation-cap"></i> Pendidikan</span>
 </div>
 <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
 <div class="space-y-2">
@@ -382,7 +376,7 @@
 <div class="bg-white rounded-2xl border border-slate-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
 <div class="relative h-48 overflow-hidden bg-slate-100 shrink-0">
 <img alt="Layanan Kesehatan" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://i.pinimg.com/1200x/bb/97/6f/bb976f0e31ef90f95b465b0c6a0c1491.jpg"/>
-<span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full"><i aria-hidden="true" class="mr-1" data-lucide="hospital"></i> Kesehatan</span>
+<span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-flex items-center"><i aria-hidden="true" class="mr-1 w-3.5 h-3.5" data-lucide="hospital"></i> Kesehatan</span>
 </div>
 <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
 <div class="space-y-2">
@@ -395,7 +389,7 @@
 <div class="bg-white rounded-2xl border border-slate-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
 <div class="relative h-48 overflow-hidden bg-slate-100 shrink-0">
 <img alt="Pemberdayaan Masyarakat" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://i.pinimg.com/1200x/58/0d/51/580d5144985b263d4dbe840ac9d48fb8.jpg"/>
-<span class="absolute top-4 left-4 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full"><i aria-hidden="true" class="mr-1" data-lucide="trending-up"></i> Pemberdayaan</span>
+<span class="absolute top-4 left-4 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full inline-flex items-center"><i aria-hidden="true" class="mr-1 w-3.5 h-3.5" data-lucide="trending-up"></i> Pemberdayaan</span>
 </div>
 <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
 <div class="space-y-2">
@@ -614,9 +608,9 @@
 <button class="w-full text-center bg-primary-500 hover:bg-primary-600 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2" onclick="openConfirmModal()">
 <i aria-hidden="true" class="" data-lucide="circle-check"></i> Konfirmasi Transfer
                             </button>
-<button class="w-full text-center bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold py-3.5 rounded-xl transition-all" onclick="openVolunteerForm()">
+<a class="w-full text-center bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold py-3.5 rounded-xl transition-all flex items-center justify-center" href="https://yskn-relawan-reg.vercel.app/" rel="noopener noreferrer" target="_blank">
                                 Atau Jadilah Relawan
-                            </button>
+                            </a>
 </div>
 <div class="flex items-start gap-2.5 text-xs text-slate-500 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
 <i aria-hidden="true" class="text-primary-500 mt-0.5" data-lucide="info"></i>
@@ -669,15 +663,15 @@
 <p class="text-sm text-slate-500">Identitas perpajakan resmi.</p>
 <div class="mt-4 text-xs font-medium text-green-600">✔ Dokumen Terverifikasi</div>
 </div>
-<!-- 3. Laporan Dana -->
-<div class="cursor-pointer p-6 rounded-3xl bg-sky-50 border border-sky-100 hover:shadow-xl hover:-translate-y-2 transition" onclick="openDocModal('Laporan Dana', 'https://i.pinimg.com/736x/43/e3/09/43e309e3b6a1dc3e0824953d2025c5c0.jpg', 'https://drive.google.com/file/d/1b3MOG_nWqpOBa7Gy2S9IvPK6xR_ZnM1n/view?usp=sharing', 'LPJ-YSKN-2026', '22 Oktober 2026')">
+<!-- 3. Akta Pendirian -->
+<div class="cursor-pointer p-6 rounded-3xl bg-sky-50 border border-sky-100 hover:shadow-xl hover:-translate-y-2 transition" onclick="openDocModal('Akta Pendirian', 'https://i.pinimg.com/736x/67/be/bc/67bebcdea3fb07b5935271b937e98c70.jpg', 'https://drive.google.com/file/d/1Y7qnTF-DHTMoort3UOsC4xhmdkCEYxJA/view?usp=sharing', 'LPJ-YSKN-2026', '22 Oktober 2026')">
 <i aria-hidden="true" class="text-3xl text-sky-600" data-lucide="file-chart-column"></i>
-<h3 class="font-bold mt-4 text-slate-900">Laporan Dana</h3>
-<p class="text-sm text-slate-500">Transparansi penggunaan dana.</p>
+<h3 class="font-bold mt-4 text-slate-900">Akta Pendirian</h3>
+<p class="text-sm text-slate-500">Legalitas pendirian yayasan.</p>
 <div class="mt-4 text-xs font-medium text-green-600">✔ Dokumen Terverifikasi</div>
 </div>
 <!-- 4. Struktur Pengurus -->
-<div class="cursor-pointer p-6 rounded-3xl bg-sky-50 border border-sky-100 hover:shadow-xl hover:-translate-y-2 transition" onclick="openDocModal('Struktur Pengurus', 'https://i.pinimg.com/736x/a6/5d/03/a65d03b9a2076d435a57878bb3232245.jpg', 'https://drive.google.com/file/d/1kxNT86JoCA8I2239eBWYbG14P8c5dPXG/view?usp=sharing', 'SK Pengurus YSKN 2026', '30 September 2026')">
+<div class="cursor-pointer p-6 rounded-3xl bg-sky-50 border border-sky-100 hover:shadow-xl hover:-translate-y-2 transition" onclick="openDocModal('Struktur Pengurus', 'https://i.pinimg.com/736x/3b/71/1a/3b711a2a82b10d9381fb1f94bbd9111f.jpg', 'https://drive.google.com/file/d/1H0W4FKF2s_QFOgvz9rMuJIOXz8OnfE9T/view?usp=sharing', 'SK Pengurus YSKN 2026', '30 September 2026')">
 <i aria-hidden="true" class="text-3xl text-sky-600" data-lucide="users"></i>
 <h3 class="font-bold mt-4 text-slate-900">Struktur Pengurus</h3>
 <p class="text-sm text-slate-500">Pembina, pengawas dan pengurus.</p>
@@ -743,9 +737,9 @@
 <h2 class="text-3xl font-black text-center mb-10">Kampanye Donasi</h2>
 <div class="grid md:grid-cols-3 gap-6">
 <div class="bg-white rounded-3xl p-6 shadow">
-<i aria-hidden="true" class="text-4xl text-sky-600" data-lucide="heart-pulse"></i>
-<h3 class="font-bold text-xl mt-4">Pengadaan Ambulans Ke-2</h3>
-<p class="text-slate-500 my-3">Mendukung layanan kesehatan gratis masyarakat.</p>
+<i aria-hidden="true" class="text-4xl text-sky-600" data-lucide="book-open"></i>
+<h3 class="font-bold text-xl mt-4">Rumah Baca Nusantara</h3>
+<p class="text-slate-500 my-3">Pengadaan buku dan fasilitas literasi bagi anak pelosok.</p>
 <div class="h-3 bg-slate-200 rounded-full">
 <div class="h-3 bg-sky-500 rounded-full" style="width:65%"></div>
 </div>
@@ -778,25 +772,25 @@
 <div class="grid lg:grid-cols-2 gap-6">
 <div class="faq-item bg-white rounded-3xl border shadow-sm overflow-hidden">
 <button class="faq-button w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this)">
-<span><i aria-hidden="true" class="" data-lucide="ambulance"></i> Bagaimana cara meminta ambulans gratis?</span><i aria-hidden="true" class="faq-icon" data-lucide="chevron-down"></i>
+<span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-5 h-5 text-primary-500 shrink-0" data-lucide="book-open"></i> Bagaimana cara mendaftar program Pendidikan &amp; Literasi?</span><i aria-hidden="true" class="faq-icon shrink-0" data-lucide="chevron-down"></i>
 </button>
-<div class="faq-content px-6 text-slate-500"><p class="pb-6">Masyarakat dapat menghubungi hotline resmi YSKN dan mengisi formulir layanan bantuan.</p></div>
+<div class="faq-content px-6 text-slate-500"><p class="pb-6">Masyarakat atau wali murid dapat menghubungi pengurus YSKN terdekat untuk pendataan penerima manfaat beasiswa dan akses taman baca.</p></div>
 </div>
 <div class="faq-item bg-white rounded-3xl border shadow-sm overflow-hidden">
 <button class="faq-button w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this)">
-<span><i aria-hidden="true" class="" data-lucide="wallet"></i> Apakah dana donasi dapat dilihat?</span><i aria-hidden="true" class="faq-icon" data-lucide="chevron-down"></i>
+<span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-5 h-5 text-primary-500 shrink-0" data-lucide="wallet"></i> Apakah dana donasi dapat dilihat?</span><i aria-hidden="true" class="faq-icon shrink-0" data-lucide="chevron-down"></i>
 </button>
 <div class="faq-content px-6 text-slate-500"><p class="pb-6">YSKN menyediakan informasi transparansi penggunaan dana melalui laporan berkala.</p></div>
 </div>
 <div class="faq-item bg-white rounded-3xl border shadow-sm overflow-hidden">
 <button class="faq-button w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this)">
-<span><i aria-hidden="true" class="" data-lucide="heart-handshake"></i> Bagaimana menjadi relawan?</span><i aria-hidden="true" class="faq-icon" data-lucide="chevron-down"></i>
+<span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-5 h-5 text-primary-500 shrink-0" data-lucide="heart-handshake"></i> Bagaimana menjadi relawan?</span><i aria-hidden="true" class="faq-icon shrink-0" data-lucide="chevron-down"></i>
 </button>
 <div class="faq-content px-6 text-slate-500"><p class="pb-6">Calon relawan dapat mendaftarkan diri melalui formulir relawan YSKN.</p></div>
 </div>
 <div class="faq-item bg-white rounded-3xl border shadow-sm overflow-hidden">
 <button class="faq-button w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this)">
-<span><i aria-hidden="true" class="" data-lucide="building-2"></i> Bagaimana program CSR bekerja sama?</span><i aria-hidden="true" class="faq-icon" data-lucide="chevron-down"></i>
+<span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-5 h-5 text-primary-500 shrink-0" data-lucide="building-2"></i> Bagaimana program CSR bekerja sama?</span><i aria-hidden="true" class="faq-icon shrink-0" data-lucide="chevron-down"></i>
 </button>
 <div class="faq-content px-6 text-slate-500"><p class="pb-6">Perusahaan dapat mengajukan kerja sama sosial melalui tim kemitraan YSKN.</p></div>
 </div>
@@ -808,10 +802,10 @@
 <div class="max-w-6xl mx-auto px-6">
 <h2 class="text-3xl font-black text-center mb-10">Layanan YSKN</h2>
 <div class="grid md:grid-cols-4 gap-6">
-<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" class="" data-lucide="heart-pulse"></i><h3>Ambulans</h3></div><div class="flip-back"><img alt="Ambulans" src="https://i.pinimg.com/736x/59/a0/67/59a0673eeb1f1ad7d9658a4780e664e5.jpg"/><p>Layanan ambulans kemanusiaan.</p></div></div></div>
-<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" class="" data-lucide="graduation-cap"></i><h3>Beasiswa</h3></div><div class="flip-back"><img alt="Beasiswa" src="https://i.pinimg.com/736x/7c/32/e9/7c32e9c3781aa159af833b60136b79f7.jpg"/><p>Dukungan pendidikan anak yatim.</p></div></div></div>
-<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" class="" data-lucide="users"></i><h3>Relawan</h3></div><div class="flip-back"><img alt="Relawan" src="https://i.pinimg.com/1200x/4f/73/4f/4f734ffab94a3e30383382460adc951a.jpg"/><p>Bergabung dalam gerakan sosial.</p></div></div></div>
-<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" class="" data-lucide="thumbs-up"></i><h3>Donasi</h3></div><div class="flip-back"><img alt="Donasi" src="https://i.pinimg.com/736x/70/71/93/7071937848b43f34335735f04c7bcaf1.jpg"/><p>Salurkan bantuan bersama YSKN.</p></div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" data-lucide="book-open"></i><h3 class="font-bold text-slate-900">Pendidikan &amp; Literasi</h3></div><div class="flip-back"><img alt="Pendidikan &amp; Literasi" src="https://i.pinimg.com/736x/78/e6/c1/78e6c12f067e9ddea4900456660a82c4.jpg"/><p class="text-sm text-slate-700 font-medium">Akses belajar dan literasi generasi bangsa.</p></div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" data-lucide="graduation-cap"></i><h3 class="font-bold text-slate-900">Beasiswa</h3></div><div class="flip-back"><img alt="Beasiswa" src="https://i.pinimg.com/736x/7c/32/e9/7c32e9c3781aa159af833b60136b79f7.jpg"/><p class="text-sm text-slate-700 font-medium">Dukungan pendidikan anak yatim.</p></div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" data-lucide="users"></i><h3 class="font-bold text-slate-900">Relawan</h3></div><div class="flip-back"><img alt="Relawan" src="https://i.pinimg.com/1200x/4f/73/4f/4f734ffab94a3e30383382460adc951a.jpg"/><p class="text-sm text-slate-700 font-medium">Bergabung dalam gerakan sosial.</p></div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front"><i aria-hidden="true" data-lucide="thumbs-up"></i><h3 class="font-bold text-slate-900">Donasi</h3></div><div class="flip-back"><img alt="Donasi" src="https://i.pinimg.com/736x/70/71/93/7071937848b43f34335735f04c7bcaf1.jpg"/><p class="text-sm text-slate-700 font-medium">Salurkan bantuan bersama YSKN.</p></div></div></div>
 </div>
 </div>
 </section>
@@ -834,20 +828,55 @@
                         Kami hadir sebagai wadah penghubung kepedulian sosial Anda untuk meringankan beban, mencerahkan jalan, dan memberdayakan kehidupan saudara sebangsa.
                     </p>
 <div class="flex space-x-4">
-<a class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-primary-500 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.facebook.com/"><i aria-hidden="true" class="" data-lucide="users"></i></a>
-<a class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-primary-500 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.instagram.com/"><i aria-hidden="true" class="" data-lucide="camera"></i></a>
-<a class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-primary-500 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.youtube.com/"><i aria-hidden="true" class="" data-lucide="youtube"></i></a>
-<a class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-primary-500 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://web.whatsapp.com/"><i aria-hidden="true" class="" data-lucide="message-circle"></i></a>
-<a class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-cyan-500 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.tiktok.com/"><i aria-hidden="true" class="" data-lucide="music-2"></i></a>
-<a class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.linkedin.com/"><i aria-hidden="true" class="" data-lucide="circle"></i></a>
+  <!-- Facebook -->
+  <a aria-label="Facebook" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a aria-label="Instagram" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-pink-600 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg>
+  </a>
+
+  <!-- YouTube -->
+  <a aria-label="YouTube" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  </a>
+
+  <!-- WhatsApp -->
+  <a aria-label="WhatsApp" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5.016l-1.391 5.078 5.203-1.359c1.469.797 3.125 1.219 4.828 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.969-9.969-9.969zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.531-.094.188-.141.313-.281.469-.141.156-.297.359-.422.469-.141.125-.297.266-.125.563.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.688-.141.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+    </svg>
+  </a>
+
+  <!-- TikTok -->
+  <a aria-label="TikTok" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-neutral-950 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </svg>
+  </a>
+
+  <!-- LinkedIn -->
+  <a aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-400 hover:text-white flex items-center justify-center transition-all" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  </a>
 </div>
 </div>
 <div>
 <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-6">Tautan Cepat</h4>
 <ul class="space-y-3.5 text-xs md:text-sm">
 <li><a class="hover:text-primary-400 transition-colors" href="#tentang">Tentang Kami</a></li>
+<li><a class="hover:text-primary-400 transition-colors" href="#pendidikan">Pendidikan &amp; Literasi</a></li>
 <li><a class="hover:text-primary-400 transition-colors" href="#program">Program Utama</a></li>
-<li><a class="hover:text-primary-400 transition-colors" href="#ambulan">Armada Ambulan</a></li>
 <li><a class="hover:text-primary-400 transition-colors" href="#kegiatan">Berita &amp; Rilis</a></li>
 <li><a class="hover:text-primary-400 transition-colors" href="#galeri">Galeri Dokumentasi</a></li>
 </ul>
@@ -919,29 +948,29 @@
 </div>
 </div>
 <!-- Video Modal -->
-<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" id="video-modal">
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" id="video-modal" onclick="if(event.target === this) closeVideo()">
 <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-4xl w-full border border-slate-100 relative">
-<button class="absolute top-4 right-4 z-10 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full flex items-center justify-center transition-all focus:outline-none" onclick="closeVideo()">
+<button aria-label="Tutup Video" class="absolute top-4 right-4 z-10 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full flex items-center justify-center transition-all focus:outline-none" onclick="closeVideo()">
 <i aria-hidden="true" class="text-lg" data-lucide="x"></i>
 </button>
 <div class="aspect-video bg-black">
-<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="w-full h-full" src="https://www.youtube.com/embed/UjgmyFh5bqA?si=Pryh6kz5r_rYsLtt" title="Moments of the 7.7 Magnitude Earthquake Shaking NTT"></iframe>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="w-full h-full" id="video-iframe" src="https://www.youtube.com/embed/UjgmyFh5bqA?si=Pryh6kz5r_rYsLtt" title="Moments of the 7.7 Magnitude Earthquake Shaking NTT"></iframe>
 </div>
 </div>
 </div>
 <!-- Gallery Image Modal -->
-<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" id="gallery-modal">
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" id="gallery-modal" onclick="if(event.target === this) closeGalleryModal()">
 <div class="max-w-4xl w-full relative flex flex-col items-center">
-<button class="absolute -top-12 right-0 text-white hover:text-primary-400 text-3xl transition-colors focus:outline-none" onclick="closeGalleryModal()">
+<button aria-label="Tutup Galeri" class="absolute -top-12 right-0 text-white hover:text-primary-400 text-3xl transition-colors focus:outline-none" onclick="closeGalleryModal()">
 <i aria-hidden="true" class="" data-lucide="x"></i>
 </button>
 <img alt="Momen Galeri" class="max-h-[80vh] w-auto object-contain rounded-2xl shadow-2xl border border-slate-800" id="gallery-modal-img" src=""/>
 </div>
 </div>
 <!-- Confirmation Modal Form -->
-<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" id="confirm-modal">
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" id="confirm-modal" onclick="if(event.target === this) closeConfirmModal()">
 <div class="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full border border-slate-100 relative shadow-2xl space-y-6">
-<button class="absolute top-4 right-4 w-8 h-8 bg-slate-50 hover:bg-slate-100 text-slate-500 rounded-full flex items-center justify-center transition-all focus:outline-none" onclick="closeConfirmModal()">
+<button aria-label="Tutup Konfirmasi" class="absolute top-4 right-4 w-8 h-8 bg-slate-50 hover:bg-slate-100 text-slate-500 rounded-full flex items-center justify-center transition-all focus:outline-none" onclick="closeConfirmModal()">
 <i aria-hidden="true" class="" data-lucide="x"></i>
 </button>
 <div class="text-center space-y-2">
@@ -966,14 +995,14 @@
 </div>
 </div>
 <!-- PDF Modal Viewer -->
-<div class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4" id="pdfModal">
+<div class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4" id="pdfModal" onclick="if(event.target === this) closePDF()">
 <div class="bg-white w-full md:w-4/5 h-[90vh] rounded-3xl overflow-hidden overflow-y-auto relative flex flex-col">
 <div class="flex justify-between items-center p-4 border-b bg-white sticky top-0 z-10">
 <div>
 <h3 class="font-bold text-lg" id="pdfTitle">Dokumen</h3>
 <p class="text-xs text-gray-500" id="pdfInfo"></p>
 </div>
-<button class="text-red-600 text-2xl focus:outline-none" onclick="closePDF()">
+<button aria-label="Tutup PDF" class="text-red-600 text-2xl focus:outline-none" onclick="closePDF()">
 <i aria-hidden="true" class="" data-lucide="circle-x"></i>
 </button>
 </div>
@@ -992,6 +1021,9 @@
             const disclaimer = document.getElementById('demo-disclaimer');
             if (disclaimer) {
                 disclaimer.classList.add('active');
+            }
+            if (window.lucide) {
+                window.lucide.createIcons();
             }
         });
 
@@ -1024,7 +1056,6 @@
                 mobileMenu.classList.toggle('hidden');
             });
 
-            // Tutup menu mobile secara otomatis ketika salah satu tautan di dalamnya diklik
             const mobileLinks = mobileMenu.querySelectorAll('a');
             mobileLinks.forEach(link => {
                 link.addEventListener('click', () => {
@@ -1034,13 +1065,24 @@
         }
 
         // Modals Control Functions
+        const defaultVideoSrc = "https://www.youtube.com/embed/UjgmyFh5bqA?si=Pryh6kz5r_rYsLtt";
         function openVideo() {
-            document.getElementById('video-modal').classList.remove('hidden');
-            document.getElementById('video-modal').classList.add('flex');
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('video-iframe');
+            if (iframe && !iframe.src) {
+                iframe.src = defaultVideoSrc;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
         function closeVideo() {
-            document.getElementById('video-modal').classList.add('hidden');
-            document.getElementById('video-modal').classList.remove('flex');
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('video-iframe');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (iframe) {
+                iframe.src = '';
+            }
         }
 
         function openGalleryImage(src) {
@@ -1062,15 +1104,6 @@
             document.getElementById('confirm-modal').classList.remove('flex');
         }
 
-        function openVolunteerForm() {
-            document.getElementById('volunteer-modal').classList.remove('hidden');
-            document.getElementById('volunteer-modal').classList.add('flex');
-        }
-        function closeVolunteerForm() {
-            document.getElementById('volunteer-modal').classList.add('hidden');
-            document.getElementById('volunteer-modal').classList.remove('flex');
-        }
-
         function copyToClipboard() {
             const norek = document.getElementById('norek-val').innerText;
             navigator.clipboard.writeText(norek).then(() => {
@@ -1084,10 +1117,6 @@
                     if (window.lucide) window.lucide.createIcons();
                 }, 2000);
             });
-        }
-
-        function viewAllNews() {
-            alert('Menampilkan seluruh arsip berita terbaru.');
         }
 
         function openPDF(title, url, info1, info2) {
@@ -1105,9 +1134,5 @@
             document.getElementById('pdfViewer').src = '';
         }
     </script>
-<script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (window.lucide) { window.lucide.createIcons(); }
-        });
-    </script></body>
+</body>
 </html>
